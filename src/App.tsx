@@ -1,3 +1,4 @@
+import Splitters from './Splitters';
 import Compare from './Compare';
 import Preview from './Preview';
 import { EDITOR_OPTIONS } from './completion';
@@ -124,6 +125,7 @@ export default function App() {
           <h2>Metrics</h2>
           <dl><div><dd>{elapsed === undefined ? '—' : `${elapsed.toFixed(0)} ms`}</dd><dt>Elapsed time</dt></div></dl>
         </section>
+        <Splitters />
       </main>
     </div>
   );

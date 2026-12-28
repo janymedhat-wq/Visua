@@ -48,3 +48,13 @@ main { grid-template-rows: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr); }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--s1); }
 .compare i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); }
 .compare input { position: absolute; left: 0; bottom: 6px; width: 100%; margin: 0; accent-color: var(--accent); }
+main { position: relative;
+  grid-template-columns: calc(var(--col, 0.42) * 100%) minmax(0, 1fr);
+  grid-template-rows: calc(var(--top, 0.36) * 100%) minmax(0, 1fr) calc(var(--bottom, 0.28) * 100%); }
+.split { position: absolute; z-index: 5; border-radius: 4px; touch-action: none; }
+.split:hover, .split:active, .split:focus-visible { background: var(--accent); outline: none; }
+.split-col { top: 8px; width: 8px; left: calc(8px + (100% - 16px) * var(--col, 0.42));
+  bottom: calc(16px + (100% - 16px) * var(--bottom, 0.28)); cursor: col-resize; }
+.split-top { height: 8px; right: 8px; left: calc(16px + (100% - 16px) * var(--col, 0.42));
+  top: calc(8px + (100% - 16px) * var(--top, 0.36)); cursor: row-resize; }
+.split-bottom { height: 8px; left: 8px; right: 8px; bottom: calc(8px + (100% - 16px) * var(--bottom, 0.28)); cursor: row-resize; }
