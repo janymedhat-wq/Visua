@@ -1,3 +1,4 @@
+import Lab from './Lab';
 import FileBar from './FileBar';
 import Splitters from './Splitters';
 import Compare from './Compare';
@@ -35,6 +36,7 @@ const RAIL = [['Projects', Folder], ['Image Lab', Image], ['Video Lab', Video], 
 export default function App() {
   const [env, setEnv] = useState<Env | undefined>(undefined);
   const [running, setRunning] = useState(false);
+  const [view, setView] = useState(0);
   const [logs, setLogs] = useState<{ stream: string; text: string }[]>([]);
   const [elapsed, setElapsed] = useState<number>();
   const editor = useRef<Parameters<OnMount>[0]>();
@@ -84,12 +86,12 @@ export default function App() {
       </header>
       <aside>
         {RAIL.map(([label, Icon], i) => (
-          <button key={label} className={i === 0 ? 'active' : ''} disabled={i !== 0} title={i ? 'Planned' : undefined}>
+          <button key={label} className={i === view ? 'active' : ''} disabled={i > 1} title={i > 1 ? 'Planned' : undefined} onClick={() => setView(i)}>
             <Icon size={16} /> {label}
           </button>
         ))}
       </aside>
-      <main>
+      <main style={{ display: view === 0 ? undefined : 'none' }}>
         <section className="panel" style={{ gridArea: 'code' }}>
           <FileBar editor={ed} />
           <div className="toolbar">
@@ -129,6 +131,7 @@ export default function App() {
         </section>
         <Splitters />
       </main>
+      <Lab hidden={view !== 1} />
     </div>
   );
 }

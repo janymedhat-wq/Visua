@@ -19,3 +19,8 @@ contextBridge.exposeInMainWorld('visuaFiles', {
   save: (text, saveAs) => ipcRenderer.invoke('file:save', text, saveAs),
   dirty: (value) => ipcRenderer.send('file:dirty', value),
 });
+contextBridge.exposeInMainWorld('visuaLab', {
+  open: () => ipcRenderer.invoke('lab:open'),
+  run: (op, value) => ipcRenderer.invoke('lab:run', op, value),
+  export: () => ipcRenderer.invoke('lab:export'),
+});
