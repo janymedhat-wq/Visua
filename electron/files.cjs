@@ -3,7 +3,7 @@ const { app, dialog, BrowserWindow } = require('electron');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
-const folder = path.join(__dirname, '..', 'my-scripts');
+const folder = path.join(require('./root.cjs'), 'my-scripts');
 const filters = [{ name: 'Python', extensions: ['py'] }];
 const allowed = new Set();
 const dirty = new Map();

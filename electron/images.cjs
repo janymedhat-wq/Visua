@@ -3,7 +3,7 @@ const { dialog, BrowserWindow } = require('electron');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
-const assets = path.join(__dirname, '..', 'assets');
+const assets = path.join(require('./root.cjs'), 'assets');
 const TYPES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', bmp: 'image/bmp', webp: 'image/webp' };
 
 module.exports = async (event) => {

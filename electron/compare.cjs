@@ -1,7 +1,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
-const outputs = path.join(__dirname, '..', 'outputs');
+const outputs = path.join(require('./root.cjs'), 'outputs');
 const read = async (name) =>
   'data:image/png;base64,' + (await fs.readFile(path.join(outputs, name))).toString('base64');
 

@@ -38,7 +38,7 @@ function run(code, send) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'visua-run-'));
   const script = path.join(dir, 'detection.py');
   fs.writeFileSync(script, code, 'utf8');
-  const proc = spawn(python.cmd, [...python.args, '-u', path.join(root, 'python/worker/main.py')], { cwd: root, env });
+  const proc = spawn(python.cmd, [...python.args, '-u', path.join(root, 'python/worker/main.py')], { cwd: require('./root.cjs'), env });
   child = proc;
   let done = false;
   let buffer = '';
