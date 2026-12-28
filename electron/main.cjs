@@ -38,3 +38,4 @@ ipcMain.handle('python:symbols', require('./symbols.cjs'));
 ipcMain.on('python:input', (_, text) => worker.input(text));
 ipcMain.handle('image:import', require('./images.cjs'));
 ipcMain.handle('image:compare', require('./compare.cjs'));
+require('./files.cjs')(ipcMain);

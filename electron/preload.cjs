@@ -14,3 +14,8 @@ contextBridge.exposeInMainWorld('visuaSymbols', () => ipcRenderer.invoke('python
 contextBridge.exposeInMainWorld('visuaInput', (text) => ipcRenderer.send('python:input', text));
 contextBridge.exposeInMainWorld('visuaImport', () => ipcRenderer.invoke('image:import'));
 contextBridge.exposeInMainWorld('visuaCompare', () => ipcRenderer.invoke('image:compare'));
+contextBridge.exposeInMainWorld('visuaFiles', {
+  open: () => ipcRenderer.invoke('file:open'),
+  save: (text, saveAs) => ipcRenderer.invoke('file:save', text, saveAs),
+  dirty: (value) => ipcRenderer.send('file:dirty', value),
+});

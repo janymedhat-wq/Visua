@@ -1,3 +1,4 @@
+import FileBar from './FileBar';
 import Splitters from './Splitters';
 import Compare from './Compare';
 import Preview from './Preview';
@@ -37,6 +38,7 @@ export default function App() {
   const [logs, setLogs] = useState<{ stream: string; text: string }[]>([]);
   const [elapsed, setElapsed] = useState<number>();
   const editor = useRef<Parameters<OnMount>[0]>();
+  const [ed, setEd] = useState<Parameters<OnMount>[0]>();
   const log = (text: string, stream = 'info') => setLogs((all) => [...all, { stream, text }].slice(-500));
 
   useEffect(() => {
@@ -89,14 +91,14 @@ export default function App() {
       </aside>
       <main>
         <section className="panel" style={{ gridArea: 'code' }}>
-          <h2>detection.py</h2>
+          <FileBar editor={ed} />
           <div className="toolbar">
             <button onClick={run} disabled={!env || running}><Play size={13} /> Run</button>
             <button onClick={() => window.visua?.stop()} disabled={!running}><Square size={11} /> Stop</button>
             <span>{running ? 'Running…' : status}</span>
           </div>
           <div className="editor">
-            <Editor language="python" theme="vs-dark" defaultValue={SAMPLE} onMount={(e) => { editor.current = e; }}
+            <Editor language="python" theme="vs-dark" defaultValue={SAMPLE} onMount={(e) => { editor.current = e; setEd(e); }}
               options={EDITOR_OPTIONS} />
           </div>
         </section>

@@ -58,3 +58,6 @@ main { position: relative;
 .split-top { height: 8px; right: 8px; left: calc(16px + (100% - 16px) * var(--col, 0.42));
   top: calc(8px + (100% - 16px) * var(--top, 0.36)); cursor: row-resize; }
 .split-bottom { height: 8px; left: 8px; right: 8px; bottom: calc(8px + (100% - 16px) * var(--bottom, 0.28)); cursor: row-resize; }
+.filebar { display: flex; align-items: center; gap: 4px; padding-right: 8px; border-bottom: 1px solid var(--line); }
+.filebar h2 { margin-right: auto; border: 0; }
+.filebar span { color: #E5737B; }
