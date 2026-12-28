@@ -1,393 +1,547 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fundamentals of Rocket Science - Monograph</title>
-    
-    <!-- MathJax Configuration (Using Tex-AMS for scientific notation) -->
-    <script>
-        MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                packages: {'[+]': ['ams']}
-            },
-            svg: {
-                fontCache: 'global'
-            }
-        };
-    </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spreadsheet Pro – The Excel alternative</title>
+<meta name="description" content="Free, open source, and always yours. An Excel alternative.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230b3d22'/%3E%3Cstop offset='.5' stop-color='%231d6f42'/%3E%3Cstop offset='1' stop-color='%234cc08a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect x='39.75' y='39.05' width='8.5' height='7.2' rx='1' fill='%23fff' fill-opacity='.35'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='14' y='16' width='36' height='32' rx='5'/%3E%3Cpath d='M14 26.7h36M14 37.3h36M26 16v32M38 16v32'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#000;--sub:#7a7a7a;--muted:#9a9a9a;--panel:#eee;--line:#e2e2e2;--accent:#1d6f42;--btn:#000;--btnfg:#fff;--bd:#dcdcdc;--li:#333}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--fg:#f4f4f4;--sub:#a0a0a0;--muted:#8a8a8a;--panel:#1b1b1b;--line:#2c2c2c;--accent:#4cc08a;--btn:#f4f4f4;--btnfg:#111;--bd:#3a3a3a;--li:#ddd}}
+:root[data-theme="dark"]{--bg:#111;--fg:#f4f4f4;--sub:#a0a0a0;--muted:#8a8a8a;--panel:#1b1b1b;--line:#2c2c2c;--accent:#4cc08a;--btn:#f4f4f4;--btnfg:#111;--bd:#3a3a3a;--li:#ddd}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-    <!-- Basic, plain structure for separation -->
-    <style>
-        /* General look and feel */
-        body {
-            font-family: 'Inter', sans-serif; /* A more modern, technical font */
-            margin: 20px;
-            background-color: #f4f7f9;
-            color: #1a202c;
-        }
-        #container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background-color: #ffffff;
-            padding: 20px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-        }
-        
-        /* Sidebar (TOC) */
-        #sidebar {
-            width: 280px;
-            float: left;
-            padding-right: 20px;
-            border-right: 2px solid #e2e8f0;
-            margin-right: 20px;
-        }
-        #content-area {
-            overflow: hidden; /* Contains the floating sidebar */
-            padding: 10px;
-        }
-        
-        /* Navigation Links */
-        .nav-link {
-            cursor: pointer;
-            display: block;
-            margin: 8px 0;
-            padding: 4px;
-            text-decoration: none; 
-            color: #4a5568;
-            border-radius: 4px;
-            transition: background-color 0.2s;
-        }
-        .nav-link:hover {
-            background-color: #f7fafc;
-            color: #2b6cb0; /* Blue hover for a technical feel */
-        }
-        .nav-link.active {
-            font-weight: 700;
-            color: #2b6cb0;
-            background-color: #ebf8ff;
-            text-decoration: none;
-        }
-        
-        /* Content Styling */
-        pre {
-            background-color: #1a202c;
-            color: #a0aec0;
-            border: 1px solid #2d3748;
-            padding: 15px;
-            overflow-x: auto;
-            border-radius: 4px;
-            font-family: 'Consolas', 'Courier New', monospace;
-        }
-        h2 { 
-            border-bottom: 2px solid #a0aec0; 
-            padding-bottom: 5px; 
-            margin-top: 30px;
-            color: #2d3748;
-        }
-        h3 { margin-top: 20px; color: #4a5568; }
-        .chapter-title-main { font-size: 28pt; margin-bottom: 5px; color: #2b6cb0; }
+.nav{display:flex;justify-content:space-between;align-items:center;padding:25px 46px 0;font-size:16px;line-height:20px}
+.nav-back{display:flex;align-items:center;gap:6px;color:var(--li);transition:opacity .15s}
+.nav-back:hover{opacity:.6}
+.nav-back svg{font-size:18px}
+.nav-date{color:#b5b5b5}
 
-        /* Abstract/Cover Section */
-        .cover-image {
-            width: 100%; 
-            max-width: 200px; /* Smaller max width for cover image */
-            height: auto; 
-            border: 2px solid #2d3748;
-            border-radius: 4px;
-            margin-bottom: 15px;
-            display: block;
-        }
-        
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            #sidebar {
-                width: 100%;
-                float: none;
-                border-right: none;
-                border-bottom: 2px solid #e2e8f0;
-                margin-right: 0;
-                padding-bottom: 15px;
-            }
-            #main-content {
-                margin-top: 20px;
-            }
-            #abstract-cover-container div {
-                float: none !important;
-                width: 100% !important;
-                margin-right: 0 !important;
-            }
-        }
-    </style>
+.hero{text-align:center;padding-top:112px}
+.hero h1{margin:0;font-size:72px;line-height:75px;font-weight:700;letter-spacing:-.025em}
+.hero .sub{margin:14px 0 0;font-size:28px;line-height:36px;color:var(--sub);letter-spacing:-.005em}
+.buttons{display:flex;justify-content:center;gap:14px}
+.hero .buttons{margin-top:55px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:53px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:scale(1.03)}
+.btn svg{font-size:20px}
+.btn-download{width:200px;background:var(--btn);color:var(--btnfg)}
+.btn-github{width:195px;border:1.5px solid var(--bd)}
+
+/* Screenshot slot: drop your <img> inside .hero-image */
+.hero-image{margin:48px auto 0;max-width:1300px;padding:0 24px;min-height:0}
+.hero-image img{width:100%;height:auto;display:block}
+
+.purpose{display:flex;margin-top:122px}
+.gallery{width:50%;display:flex;flex-direction:column;background:var(--panel)}
+.slot{position:relative;flex:1 1 0;min-height:260px;background:#fff;overflow:hidden}
+
+.slot::before{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#8a8a8a}
+.slot svg{position:absolute;inset:0;width:100%;height:100%;display:block;font-family:'Inter',sans-serif}
+
+.info{width:50%;background:var(--panel);padding:73px 60px 73px 100px}
+.label{margin:0;font-size:13px;line-height:16px;font-weight:700;color:#8a8a8a}
+.info h2{margin:14px 0 0;font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.01em}
+.copy{max-width:433px;margin-top:24px}
+.copy p{margin:0 0 20px;font-size:16px;line-height:22px;color:var(--muted)}
+.copy p:last-child{margin-bottom:0}
+.features{list-style:none;margin:50px 0 0;padding:0;max-width:420px}
+.features li{display:flex;align-items:center;height:42px;padding-left:11px;font-size:14px;color:var(--li);border-bottom:1px solid var(--line)}
+.features li:last-child{border-bottom:0}
+.features svg{font-size:26px;margin-right:25px;flex-shrink:0;color:var(--accent)}
+
+.footer{display:flex;align-items:center;justify-content:space-between;max-width:1440px;margin:0 auto;padding:114px 70px 110px 65px}
+.footer-brand{display:flex;align-items:center;gap:20px}
+.logo{width:79px;height:79px;border-radius:18px;background:var(--accent);color:#fff;display:grid;place-items:center}
+.logo svg{font-size:46px}
+.footer-brand span{font-size:30px;line-height:36px;font-weight:500;letter-spacing:-.01em}
+.legal{margin:0;padding:10px 20px;text-align:center;font-size:12px;line-height:16px;color:#b5b5b5;border-top:1px dotted var(--line)}
+
+@media (max-width:1100px){.hero h1{font-size:60px;line-height:64px}.hero .sub{font-size:24px}.info{padding:60px 40px 50px 50px}}
+@media (max-width:768px){
+.nav{padding:20px}
+.hero{padding-top:60px}
+.hero h1{font-size:calc((100vw - 50px)/8.75);line-height:1.02}
+.hero .sub{font-size:17.5px;line-height:22px}
+.hero .buttons{margin-top:40px}
+.buttons{flex-direction:column;align-items:center;gap:8px}
+.btn{height:45px;font-size:14px}.btn svg{font-size:17px}
+.btn-download,.btn-github{width:190px}.btn-github{border-width:1px}
+.hero-image{padding:0;margin-top:32px}
+.purpose{flex-direction:column;margin-top:35px}
+.gallery{width:100%}
+.slot{flex:none;height:calc(100vw*.5625);min-height:0}
+.info{width:100%;padding:42px 32px 40px 29px}
+.info h2{font-size:21px;line-height:26px}
+.copy{max-width:none;margin-top:21px}.copy p{font-size:14px;line-height:20px}
+.features{margin-top:40px;max-width:none}.features li{height:44px;padding-left:8px}.features svg{margin-right:20px}
+.footer{flex-direction:column;padding:60px 25px 80px}
+.footer-brand{flex-direction:column;gap:14px}
+.footer .buttons{margin-top:50px}
+}
+
+.slot+.slot{border-top:1px solid #e2e2e2}
+body,.info,.features li,.copy p,.sub,.gallery{transition:background-color .35s,color .35s,border-color .35s}
+.btn{transition:transform .15s,background-color .35s,color .35s,border-color .35s}
+.theme{position:relative;width:60px;height:32px;border-radius:999px;border:1.5px solid var(--bd);background:var(--panel);padding:0;cursor:pointer;transition:background-color .35s,border-color .35s}
+.theme:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.knob{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:var(--btn);color:var(--btnfg);display:grid;place-items:center;transition:transform .5s cubic-bezier(.68,-.4,.27,1.4),background-color .35s,color .35s}
+.knob svg{grid-area:1/1;font-size:14px;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.knob .moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+:root[data-theme="dark"] .knob{transform:translateX(28px)}
+:root[data-theme="dark"] .knob .sun{opacity:0;transform:rotate(90deg) scale(.4)}
+:root[data-theme="dark"] .knob .moon{opacity:1;transform:none}
+.hero-image:empty::before{content:"Your screenshot goes here";display:grid;place-items:center;aspect-ratio:16/10;border:2px dashed var(--bd);border-radius:14px;color:var(--muted);font-size:14px}
+@media (max-width:768px){.hero-image:empty::before{margin:0 20px}}
+.csv .file{animation:fileIn 8s ease infinite}
+.csv .row{animation:rowIn 8s ease infinite both;animation-delay:calc(1.4s + var(--i)*.3s)}
+.csv .bar{transform-box:fill-box;transform-origin:left;animation:barGo 8s ease infinite}
+.csv .ok{animation:okIn 8s ease infinite}
+@keyframes fileIn{0%{transform:translateX(-30px);opacity:0}10%,28%{transform:none;opacity:1}38%,100%{transform:translateX(14px);opacity:0}}
+@keyframes rowIn{0%{opacity:0;transform:translateX(-10px)}6%{opacity:1;transform:none}80%{opacity:1}92%,100%{opacity:0}}
+@keyframes barGo{0%,8%{transform:scaleX(0)}34%,90%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+@keyframes okIn{0%,36%{opacity:0}42%,88%{opacity:1}96%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.csv *,.knob,.knob svg{animation:none!important;transition:none!important}}
+.btn-download{position:relative;overflow:hidden;isolation:isolate}
+.nums{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.nums i{position:absolute;font-style:normal;font-weight:600;color:var(--btnfg);opacity:0;transform:translateY(14px) scale(.4)}
+.nums i:nth-child(even){color:#4cc08a}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.btn-download:hover .nums i{animation:numPop 1.1s cubic-bezier(.34,1.56,.64,1) infinite}}
+@keyframes numPop{0%{opacity:0;transform:translateY(14px) scale(.4)}25%{opacity:.5;transform:translateY(0) scale(1.2)}45%{opacity:.4;transform:scale(1)}80%{opacity:.4}100%{opacity:0;transform:translateY(-10px) scale(.9)}}
+.hero{position:relative;isolation:isolate}
+.strip{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.strip i{position:absolute;left:-25%;top:40px;width:150%;height:240px;opacity:.4;filter:blur(55px);transform:rotate(-9deg);background:linear-gradient(90deg,#02024a,#0a4fd8,#3cc8ff,#f55fc0,#ffb347,#ff5a1f,#f55fc0,#0a4fd8,#02024a);background-size:300% 100%;animation:strip 6s ease-in-out infinite alternate;will-change:transform,background-position}
+.strip i.thin{top:215px;height:16px;filter:blur(6px);opacity:.55;animation-duration:7s;animation-direction:alternate-reverse}
+:root[data-theme="dark"] .strip i:not(.thin){opacity:.5}
+@keyframes strip{from{background-position:0% 0;transform:rotate(-9deg) translateX(-12%) scaleY(.85)}to{background-position:100% 0;transform:rotate(-9deg) translateX(12%) scaleY(1.2)}}
+@media (max-width:768px){.strip i{top:20px;height:180px}.strip i.thin{top:170px}}
+@media (prefers-reduced-motion:reduce){.strip i{animation-duration:24s}}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block;transform:translateY(115%) rotate(4deg);animation:wordUp .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes wordUp{to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero .sub{animation:rise .8s .6s cubic-bezier(.2,.8,.2,1) both}
+.hero .buttons{animation:rise .8s .8s cubic-bezier(.2,.8,.2,1) both}
+.hero-image{animation:rise .9s 1s cubic-bezier(.2,.8,.2,1) both}
+.fl{position:absolute;font-weight:600;color:var(--accent);opacity:0;animation:floatUp var(--d,12s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes floatUp{0%{opacity:0;transform:translateY(40px) rotate(-4deg)}20%{opacity:.4}80%{opacity:.3}100%{opacity:0;transform:translateY(-140px) rotate(4deg)}}
+.rv.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease var(--rd,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--rd,0s),background-color .35s,color .35s,border-color .35s}
+.rv.in{opacity:1;transform:none}
+.gallery .rv.rv{opacity:1;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1) var(--rd,0s)}
+.gallery .rv.in{clip-path:inset(0 0 0 0)}
+.features li{cursor:default}
+.features li:hover{color:var(--accent)}
+.features svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.features li:hover svg{transform:scale(1.3) rotate(-8deg)}
+.btn-github:hover{border-color:var(--accent);color:var(--accent)}
+.logo{animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-5deg)}}
+.prog{position:fixed;top:0;left:0;width:100%;height:3px;z-index:60;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#0a4fd8,#f55fc0,#ffb347)}
+@media (hover:hover) and (pointer:fine){html.cc,html.cc *{cursor:none!important}}
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--accent);transition:opacity .3s}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:2px solid var(--accent);transition:width .25s,height .25s,margin .25s,background-color .25s,opacity .3s}
+.cur-ring.hov{width:66px;height:66px;margin:-33px 0 0 -33px;background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.cur-ring.dn{width:24px;height:24px;margin:-12px 0 0 -12px}
+.rip{position:fixed;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;z-index:9998;background:linear-gradient(135deg,#0a4fd8,#f55fc0,#ffb347);opacity:.6;animation:rip .65s ease-out forwards}
+@keyframes rip{to{transform:scale(9);opacity:0}}
+
+.demo{--mx:0;--my:0;position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(0,2.4fr) 1fr;gap:20px;align-items:center;text-align:left;color:#1f2937;font-size:12px;line-height:1.35}
+.col{display:grid;gap:18px}
+.pnl{background:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(20,60,40,.16),0 0 0 1px rgba(0,0,0,.05);translate:calc(var(--mx)*-10px) calc(var(--my)*-8px);transition:translate .3s ease-out;animation:pbob 7s ease-in-out infinite}
+.col>.pnl:nth-child(2){animation-delay:-3.5s}
+@keyframes pbob{50%{transform:translateY(-7px)}}
+.mon{background:#1c1c1e;border-radius:16px;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.28);transform:perspective(1200px) rotateY(calc(var(--mx)*4deg)) rotateX(calc(var(--my)*-3deg));transition:transform .15s ease-out}
+.win{background:#fff;border-radius:9px;overflow:hidden;display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;margin-bottom:10px}
+.lg2{width:22px;height:22px;border-radius:6px;background:#16a34a;color:#fff;display:grid;place-items:center}.lg2 svg{font-size:14px}
+.pt{display:flex;gap:4px;margin-bottom:10px;font-size:11px;color:#6b7280}.pt b{font-weight:500;padding:4px 8px;border-radius:6px}.pt .on{background:#ecfdf3;color:#15803d;font-weight:600}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ig button{display:grid;justify-items:center;gap:4px;padding:8px 2px;border:1px solid transparent;border-radius:10px;background:none;font:inherit;font-size:11px;color:#374151;cursor:pointer;transition:background .2s,transform .2s}
+.ig button svg{font-size:22px;color:#16a34a}.ig button:hover{background:#f3f4f6;transform:translateY(-2px)}.ig button.on{background:#ecfdf3;border-color:#86efac}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;font-size:12px}
+#th{display:flex;gap:6px}#th button{width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:var(--c);box-shadow:0 0 0 1px #d1d5db;padding:0;cursor:pointer;transition:transform .2s,box-shadow .2s}#th button.on{box-shadow:0 0 0 2px var(--c);transform:scale(1.15)}
+.demo select{font:inherit;font-size:11.5px;padding:4px 6px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;color:#1f2937}
+.sw{appearance:none;-webkit-appearance:none;width:34px;height:20px;border-radius:99px;background:#d1d5db;position:relative;transition:background .25s;margin:0;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.sw:checked{background:#16a34a}.sw:checked::after{transform:translateX(14px)}
+.demo input[type=range]{accent-color:#16a34a;width:80px}.demo output{width:20px;text-align:right;font-weight:600}
+.apply{width:100%;margin-top:8px;padding:8px;border:0;border-radius:8px;background:#16a34a;color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:transform .15s,background .2s}.apply:hover{transform:scale(1.02);background:#15803d}
+.ds{list-style:none;margin:0;padding:0}.ds li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f3f4f6}.ds b{font-variant-numeric:tabular-nums}
+#spk{width:100%;height:50px;margin-top:8px}
+.chip{padding:4px 8px;border-radius:8px;background:#f3f4f6;font-size:11.5px}
+.pv{width:100%;border-collapse:collapse;margin-top:6px}.pv th,.pv td{padding:6px 8px;text-align:left}.pv th{background:#f3f4f6;font-weight:700}.pv th:last-child,.pv td:last-child{text-align:right}
+.pv .n{background:linear-gradient(90deg,rgba(22,163,74,.16) var(--w),transparent 0)}.pv .srt{cursor:pointer}.pv tr:hover td{background-color:#f9fafb}.pv .gt td{background:#d1fae5;font-weight:700}
+.tb{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid #f0f0f0}.tb i{width:10px;height:10px;border-radius:50%}.tb b{margin-left:6px}
+.srch{margin-left:auto;padding:4px 10px;border-radius:8px;background:#f3f4f6;color:#9ca3af;font-size:11px}.auto{display:flex;align-items:center;gap:6px;font-weight:700;font-size:11px}
+.tabs,.sh{display:flex;gap:2px;padding:0 10px}.tabs{padding-top:4px;border-bottom:1px solid #eee}
+.tabs button,.sh button{border:0;background:none;font:inherit;padding:6px 10px;color:#4b5563;cursor:pointer;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.tabs button.on,.sh button.on{color:#15803d;font-weight:600;border-color:#16a34a}
+.rib{display:flex;gap:4px;padding:8px 10px;background:#fafafa;border-bottom:1px solid #eee}
+.rib button{display:grid;justify-items:center;gap:3px;border:0;background:none;font:inherit;font-size:10.5px;color:#374151;padding:6px 12px;border-radius:8px;cursor:pointer;transition:background .2s,transform .2s}
+.rib button:hover{background:#e5f6ec;transform:translateY(-2px)}.rib svg{font-size:20px;color:#16a34a}
+.fb{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #eee}#nm{border:1px solid #e5e7eb;border-radius:6px;padding:2px 10px;min-width:54px;text-align:center}.fb b{color:#16a34a;font-style:italic}
+.views{min-height:290px}.v{display:none;animation:fi .35s}.v.on{display:block}#v-pivot,#v-empty{padding:12px}#v-pivot h4{margin:0 0 8px;font-size:13px}#v-empty{color:#9ca3af;min-height:290px;background:repeating-linear-gradient(#fff 0 27px,#eee 27px 28px)}
+@keyframes fi{from{opacity:0}}
+.body{display:grid;grid-template-columns:minmax(190px,.8fr) 1.4fr;gap:12px;padding:10px}
+#grid{border-collapse:collapse;width:100%;font-size:11.5px;align-self:start}#grid th{background:#f3f4f6;color:#9ca3af;font-weight:500;padding:3px 6px;border:1px solid #e5e7eb}
+#grid td{border:1px solid #e5e7eb;padding:4px 8px}#grid td[contenteditable]{text-align:right;cursor:text}#grid td:focus{outline:2px solid #16a34a;outline-offset:-2px;background:#ecfdf3}#grid .tot td{background:#f9fafb;font-weight:700;text-align:right}#grid .tot td:first-of-type{text-align:left}
+.cht{border:1px solid #e5e7eb;border-radius:calc(var(--r,12)*1px);padding:10px;background:#fff;transition:border-radius .2s}#cv{width:100%;height:auto;display:block}
+.gl{stroke:#e5e7eb;stroke-width:1}.tx{font-size:10px;fill:#9ca3af}.pl{font-size:11px;font-weight:700;fill:#fff;pointer-events:none}
+.pi{transition:transform .2s}.pi:hover{transform:scale(1.06)}.b,.bx,.dt{transition:opacity .2s}.b:hover,.bx:hover,.dt:hover{opacity:.7}
+.an .b{transform-box:fill-box;transform-origin:50% 100%;animation:gY .6s cubic-bezier(.2,.8,.2,1) both}.an .bx{transform-box:fill-box;transform-origin:0 50%;animation:gX .6s cubic-bezier(.2,.8,.2,1) both}
+.an .ln{stroke-dasharray:1;animation:dr .9s ease both}.an .ar{animation:fi .9s both}.an .dt{transform-box:fill-box;transform-origin:center;animation:pp .5s .5s both}.an .pi{animation:pw .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gY{from{transform:scaleY(0)}}@keyframes gX{from{transform:scaleX(0)}}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes pp{from{transform:scale(0)}}@keyframes pw{from{transform:scale(.4) rotate(-40deg);opacity:0}}
+.sh{align-items:center;border-top:1px solid #eee;background:#fafafa}#sb{margin-left:auto;color:#6b7280;font-size:11px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:11px;color:#6b7280;margin-top:4px}.lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.hint{grid-column:1/-1;text-align:center;color:#8a8a8a;font-size:13px;margin:6px 0 0}
+@media (max-width:980px){.demo{grid-template-columns:1fr;padding:0 14px}.mon{order:-1}.col{grid-template-columns:1fr 1fr;align-items:start}.pnl{translate:none}}
+@media (max-width:700px){.body{grid-template-columns:1fr}.col{grid-template-columns:1fr}.rib button{padding:6px 8px}.srch{display:none}}
+</style>
 </head>
 <body>
-    <div id="container">
 
-        <!-- Sidebar / Table of Contents (TOC) -->
-        <aside id="sidebar">
-            <h2 style="font-size: 1.5rem; color: #2b6cb0; border-bottom: none; margin-bottom: 10px;">Rocket Science Monograph</h2>
-            <nav id="toc-nav">
-                <a class="nav-link active" onclick="loadPage('home')">Home / Abstract</a>
-                
-                <p style="font-weight: bold; margin-top: 15px; color: #2d3748;">I. Principles of Flight</p>
-                <a class="nav-link" onclick="loadPage('chapter-1')">1. The Tsiolkovsky Rocket Equation ($\Delta v$)</a>
-                <a class="nav-link" onclick="loadPage('chapter-2')">2. Atmospheric Flight and Aerodynamics</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.2c0-1 .1-1.5-.5-2.1 2.8-.3 5.5-1.4 5.5-6A4.7 4.7 0 0 0 18.700 6.400 4.400 4.400 0 0 0 18.600 3S17.500 2.700 15 4.400a12 12 0 0 0-6 0C6.500 2.700 5.400 3 5.400 3a4.400 4.400 0 0 0-.1 3.400A4.700 4.700 0 0 0 4 9.700c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2.100V21"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></symbol>
+<symbol id="fx" viewBox="0 0 24 24"><path d="M14 4c-3 0-3 2-3.500 5L9 18c-.5 2.500-1.500 3-3 3M6 11h8M14 15l5 5M19 15l-5 5"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="8" y="12" width="3" height="5"/><rect x="13" y="8" width="3" height="9"/></symbol>
+<symbol id="pivot" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10M14 14l3 3 3-3"/></symbol>
+<symbol id="cond" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18"/><rect x="5" y="6" width="5" height="4" fill="currentColor" stroke="none" opacity=".4"/><rect x="14" y="14" width="5" height="4" fill="currentColor" stroke="none" opacity=".4"/></symbol>
+<symbol id="valid" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="1.500"/><path d="M8 15l2.500 2.500L16 13M3 19h4"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></symbol>
+<symbol id="freeze" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16" stroke-width="2.600"/></symbol>
+<symbol id="fill" viewBox="0 0 24 24"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M8 12v8M5 17l3 3 3-3"/><path d="M16 8h4M16 12h4" opacity=".5"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></symbol>
+<symbol id="import" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M12 11v6M9.500 14.500L12 17l2.500-2.500"/></symbol>
+<symbol id="name" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 11h6M7 14h3"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol>
+<symbol id="sheets" viewBox="0 0 24 24"><path d="M3 6h14v12H3zM17 9h4v12H7v-3"/></symbol>
+<symbol id="keys" viewBox="0 0 24 24"><rect x="2.500" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/></symbol></defs>
+</svg>
 
-                <p style="font-weight: bold; margin-top: 15px; color: #2d3748;">II. Propulsion Systems</p>
-                <a class="nav-link" onclick="loadPage('chapter-3')">3. Liquid Propellant Rocket Engines (LPRE)</a>
-                <a class="nav-link" onclick="loadPage('chapter-4')">4. Solid Rocket Boosters (SRBs)</a>
-                <a class="nav-link" onclick="loadPage('chapter-5')">5. Advanced Electric Propulsion</a>
+<nav class="nav">
+  <button class="theme" id="theme" type="button" aria-label="Toggle dark mode" aria-pressed="false"><span class="knob"><svg class="i sun"><use href="#sun"/></svg><svg class="i moon"><use href="#moon"/></svg></span></button>
+</nav>
 
-                <p style="font-weight: bold; margin-top: 15px; color: #2d3748;">III. Orbital Mechanics</p>
-                <a class="nav-link" onclick="loadPage('chapter-6')">6. Keplerian Orbits and Conic Sections</a>
-                <a class="nav-link" onclick="loadPage('chapter-7')">7. Hohmann Transfers and Rendezvous</a>
+<header class="hero">
+  <div class="strip" aria-hidden="true"><i></i><i class="thin"></i></div>
+  <h1>The Excel<br>alternative</h1>
+  <p class="sub">Free, open source, and always yours</p>
+  <div class="buttons">
+    <a class="btn btn-download" href="#"><svg class="i"><use href="#dl"/></svg>Download</a>
+    <a class="btn btn-github" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#gh"/></svg>View on GitHub</a>
+  </div>
+  <div class="hero-image">
+<div class="demo" role="group" aria-label="Interactive product preview">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ic-col" viewBox="0 0 24 24"><rect x="4" y="11" width="4" height="9" rx="1" fill="currentColor" stroke="none"/><rect x="10" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="16" y="8" width="4" height="12" rx="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-bar" viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="4" rx="1" fill="currentColor" stroke="none"/><rect x="4" y="10" width="16" height="4" rx="1" fill="currentColor" stroke="none"/><rect x="4" y="16" width="7" height="4" rx="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ic-line" viewBox="0 0 24 24"><path d="M3 18l5-6 4 3 8-9"/><path d="M3 21h18" opacity=".4"/></symbol>
+<symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z" fill="currentColor" stroke="none"/><path d="M14 2.2A9 9 0 0 1 21.8 10H14z" fill="currentColor" stroke="none" opacity=".5"/></symbol>
+<symbol id="ic-area" viewBox="0 0 24 24"><path d="M3 19v-6l5-5 4 3 8-7v15z" fill="currentColor" stroke="none" opacity=".85"/></symbol>
+<symbol id="ic-scatter" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="6" cy="16" r="2"/><circle cx="10" cy="8" r="2"/><circle cx="14" cy="14" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="18" cy="17" r="2"/></g></symbol>
+</defs></svg>
+<div class="col">
+ <div class="pnl"><div class="ph"><span class="lg2"><svg class="i"><use href="#grid"/></svg></span>Insert</div>
+  <div class="pt"><b class="on">Charts</b><b>Data</b><b>Objects</b></div>
+  <div class="ig" id="ig">
+   <button data-t="column" class="on"><svg class="i"><use href="#ic-col"/></svg>Column</button>
+   <button data-t="bar"><svg class="i"><use href="#ic-bar"/></svg>Bar</button>
+   <button data-t="line"><svg class="i"><use href="#ic-line"/></svg>Line</button>
+   <button data-t="pie"><svg class="i"><use href="#ic-pie"/></svg>Pie</button>
+   <button data-t="area"><svg class="i"><use href="#ic-area"/></svg>Area</button>
+   <button data-t="scatter"><svg class="i"><use href="#ic-scatter"/></svg>Scatter</button>
+  </div></div>
+ <div class="pnl"><div class="ph"><span class="lg2"><svg class="i"><use href="#chart"/></svg></span>Chart Options</div>
+  <div class="pt"><b class="on">Style</b><b>Data</b><b>Axes</b><b>Series</b></div>
+  <div class="row">Theme<span id="th"><button class="on" data-c="#16a34a" style="--c:#16a34a" aria-label="Green"></button><button data-c="#2f80ed" style="--c:#2f80ed" aria-label="Blue"></button><button data-c="#8b5cf6" style="--c:#8b5cf6" aria-label="Purple"></button><button data-c="#f59e0b" style="--c:#f59e0b" aria-label="Orange"></button><button data-c="#ec4899" style="--c:#ec4899" aria-label="Pink"></button></span></div>
+  <div class="row">Chart Type<select id="ty"><option value="column">Column</option><option value="bar">Bar</option><option value="line">Line</option><option value="pie">Pie</option><option value="area">Area</option><option value="scatter">Scatter</option></select></div>
+  <label class="row">Show Legend<input type="checkbox" class="sw" id="oL" checked></label>
+  <label class="row">Show Gridlines<input type="checkbox" class="sw" id="oG" checked></label>
+  <label class="row">Smooth Lines<input type="checkbox" class="sw" id="oS" checked></label>
+  <label class="row">Border Radius<input type="range" id="oR" min="0" max="24" value="12"><output id="oV">12</output></label>
+  <button class="apply" id="ap">Apply</button></div>
+</div>
+<div class="mon"><div class="win">
+ <div class="tb"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><b>Spreadsheet Pro</b><span class="srch">Search</span><label class="auto">AutoSave<input type="checkbox" class="sw" checked></label></div>
+ <div class="tabs"><button class="on">Home</button><button>Insert</button><button>Data</button><button>View</button></div>
+ <div class="rib"><button data-a="chart"><svg class="i"><use href="#chart"/></svg>Next Chart</button><button data-a="sample"><svg class="i"><use href="#grid"/></svg>Sample Data</button><button data-a="reset"><svg class="i"><use href="#fill"/></svg>Reset</button></div>
+ <div class="fb"><span id="nm">B2</span><b>fx</b><span id="fv"></span></div>
+ <div class="views">
+  <div class="v on" id="v-sheet"><div class="body"><table id="grid"></table><div class="cht"><svg id="cv" viewBox="0 0 400 208"></svg><div id="lg" class="lg"></div></div></div></div>
+  <div class="v" id="v-pivot"></div>
+  <div class="v" id="v-empty">Empty sheet. Pick a tab or click Reset to bring the data back.</div>
+ </div>
+ <div class="sh"><button class="on" data-v="v-sheet">Sheet1</button><button data-v="v-pivot">Pivot1</button><button data-v="v-empty">Sheet2</button><span id="sb">Ready</span></div>
+</div></div>
+<div class="col">
+ <div class="pnl"><div class="ph"><span class="lg2"><svg class="i"><use href="#fx"/></svg></span>Data Summary</div>
+  <ul class="ds"><li>Average<b id="s-avg"></b></li><li>Count<b id="s-cnt"></b></li><li>Sum<b id="s-sum"></b></li><li>Max<b id="s-max"></b></li><li>Min<b id="s-min"></b></li></ul>
+  <svg id="spk" viewBox="0 0 160 50" preserveAspectRatio="none"></svg></div>
+ <div class="pnl"><div class="ph"><span class="lg2"><svg class="i"><use href="#pivot"/></svg></span>PivotTable</div>
+  <div class="row">Rows<span class="chip">Category</span></div>
+  <div class="row">Values<span class="chip">Sum of Sales</span></div>
+  <div class="row">Filters<select id="yr"><option>2024</option><option>2025</option><option selected>2026</option></select></div>
+  <div id="pvt"></div></div>
+</div>
+<p class="hint">Try it: pick a chart type, edit a number in the sheet, change the Year, or hit Sample Data.</p>
+</div></div>
+</header>
 
-                <p style="font-weight: bold; margin-top: 15px; color: #2d3748;">IV. Vehicle Design</p>
-                <a class="nav-link" onclick="loadPage('chapter-8')">8. Structural Loads and Material Science</a>
-                <a class="nav-link" onclick="loadPage('chapter-9')">9. Guidance, Navigation, and Control (GNC)</a>
-                <a class="nav-link" onclick="loadPage('chapter-10')">10. Trajectory Optimization and Staging</a>
-                
-                <p style="font-weight: bold; margin-top: 15px; color: #2d3748;">V. Resources</p>
-                <a class="nav-link" onclick="loadPage('bibliography')">Bibliography / Standards</a>
-                <a class="nav-link" onclick="loadPage('assets')">Source Code / Assets</a>
-            </nav>
-        </aside>
+<section class="purpose">
+  <div class="gallery">
+    <div class="slot"><svg id="pie" viewBox="0 0 600 340" role="img" aria-label="Interactive pie chart of spend by category">
+      <rect width="600" height="340" fill="#fff"/>
+      <text x="40" y="46" font-size="16" font-weight="600" fill="#222">Spend by category</text>
+      <text x="40" y="66" font-size="12" fill="#888">Hover, tap or press a slice</text>
+      <g id="slices" transform="translate(200 195)"></g><g id="legend"></g>
+      <text id="pl" x="370" y="262" font-size="12" fill="#888">Total</text>
+      <text id="pv" x="370" y="294" font-size="28" font-weight="700" fill="#222">$2,485</text>
+    </svg></div>
+    <div class="slot"><svg class="csv" viewBox="0 0 600 340" role="img" aria-label="Importing a CSV file into the sheet">
+      <rect width="600" height="340" fill="#fff"/>
+      <text x="40" y="46" font-size="16" font-weight="600" fill="#222">Import CSV</text>
+      <text x="40" y="66" font-size="12" fill="#888">Drop a file and the rows fill the sheet</text>
+      <g class="file"><path d="M44 110h56l26 26v90H44z" fill="#fff" stroke="#1d6f42" stroke-width="2" stroke-linejoin="round"/><path d="M100 110v26h26" fill="none" stroke="#1d6f42" stroke-width="2" stroke-linejoin="round"/><rect x="56" y="172" width="58" height="24" rx="4" fill="#1d6f42"/><text x="85" y="189" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">CSV</text><text x="85" y="248" font-size="12" fill="#555" text-anchor="middle">sales.csv</text></g>
+      <rect x="40" y="268" width="110" height="6" rx="3" fill="#e2e8e4"/><rect class="bar" x="40" y="268" width="110" height="6" rx="3" fill="#1d6f42"/>
+      <text class="ok" x="40" y="298" font-size="12" font-weight="600" fill="#1d6f42">6 rows imported</text>
+      <rect x="190" y="96" width="380" height="30" fill="#1d6f42"/><g font-size="12" font-weight="600" fill="#fff"><text x="202" y="116">Date</text><text x="292" y="116">Product</text><text x="440" y="116" text-anchor="end">Units</text><text x="558" y="116" text-anchor="end">Revenue</text></g>
+      <g class="row" style="--i:0"><rect x="190" y="126" width="380" height="32" fill="#fff"/><path d="M190 158H570" stroke="#e6e6e6"/><g font-size="12" fill="#333"><text x="202" y="146">2026-01-04</text><text x="292" y="146">Widget</text><text x="440" y="146" text-anchor="end">120</text><text x="558" y="146" text-anchor="end">$2,400</text></g></g><g class="row" style="--i:1"><rect x="190" y="158" width="380" height="32" fill="#f4f8f6"/><path d="M190 190H570" stroke="#e6e6e6"/><g font-size="12" fill="#333"><text x="202" y="178">2026-01-09</text><text x="292" y="178">Gadget</text><text x="440" y="178" text-anchor="end">85</text><text x="558" y="178" text-anchor="end">$3,825</text></g></g><g class="row" style="--i:2"><rect x="190" y="190" width="380" height="32" fill="#fff"/><path d="M190 222H570" stroke="#e6e6e6"/><g font-size="12" fill="#333"><text x="202" y="210">2026-01-15</text><text x="292" y="210">Widget</text><text x="440" y="210" text-anchor="end">140</text><text x="558" y="210" text-anchor="end">$2,800</text></g></g><g class="row" style="--i:3"><rect x="190" y="222" width="380" height="32" fill="#f4f8f6"/><path d="M190 254H570" stroke="#e6e6e6"/><g font-size="12" fill="#333"><text x="202" y="242">2026-01-22</text><text x="292" y="242">Sprocket</text><text x="440" y="242" text-anchor="end">60</text><text x="558" y="242" text-anchor="end">$1,980</text></g></g><g class="row" style="--i:4"><rect x="190" y="254" width="380" height="32" fill="#fff"/><path d="M190 286H570" stroke="#e6e6e6"/><g font-size="12" fill="#333"><text x="202" y="274">2026-01-28</text><text x="292" y="274">Gadget</text><text x="440" y="274" text-anchor="end">95</text><text x="558" y="274" text-anchor="end">$4,275</text></g></g><g class="row" style="--i:5"><rect x="190" y="286" width="380" height="32" fill="#f4f8f6"/><path d="M190 318H570" stroke="#e6e6e6"/><g font-size="12" fill="#333"><text x="202" y="306">2026-02-03</text><text x="292" y="306">Widget</text><text x="440" y="306" text-anchor="end">110</text><text x="558" y="306" text-anchor="end">$2,200</text></g></g>
+    </svg></div>
+    <div class="slot"><svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pivot table with conditional formatting">
+      <rect width="600" height="340" fill="#fff"/>
+      <text x="40" y="46" font-size="16" font-weight="600" fill="#222">Sales by region</text>
+      <rect x="40" y="70" width="520" height="34" fill="#1d6f42"/>
+      <g font-size="12" font-weight="600" fill="#fff" text-anchor="end"><text x="54" y="92" text-anchor="start">Region</text><text x="250" y="92">Q1</text><text x="360" y="92">Q2</text><text x="470" y="92">Q3</text><text x="548" y="92">Total</text></g>
+      <g><rect x="200" y="104" width="55" height="40" fill="#cfe8d9"/><rect x="310" y="104" width="55" height="40" fill="#8ccaa6"/><rect x="420" y="104" width="55" height="40" fill="#4ea97a"/>
+      <rect x="200" y="144" width="55" height="40" fill="#8ccaa6"/><rect x="310" y="144" width="55" height="40" fill="#4ea97a"/><rect x="420" y="144" width="55" height="40" fill="#1d6f42"/>
+      <rect x="200" y="184" width="55" height="40" fill="#f7d9d6"/><rect x="310" y="184" width="55" height="40" fill="#cfe8d9"/><rect x="420" y="184" width="55" height="40" fill="#8ccaa6"/>
+      <rect x="200" y="224" width="55" height="40" fill="#cfe8d9"/><rect x="310" y="224" width="55" height="40" fill="#cfe8d9"/><rect x="420" y="224" width="55" height="40" fill="#8ccaa6"/></g>
+      <g stroke="#e2e2e2"><path d="M40 144H560M40 184H560M40 224H560M40 264H560"/></g>
+      <g font-size="12" fill="#333"><text x="54" y="129">North</text><text x="54" y="169">South</text><text x="54" y="209">East</text><text x="54" y="249">West</text><text x="54" y="289" font-weight="700">Total</text></g>
+      <g font-size="12" fill="#222" text-anchor="end"><text x="250" y="129">12.4k</text><text x="360" y="129">18.1k</text><text x="470" y="129">24.9k</text><text x="548" y="129" font-weight="600">55.4k</text>
+      <text x="250" y="169">19.0k</text><text x="360" y="169">25.2k</text><text x="470" y="169" fill="#fff">31.7k</text><text x="548" y="169" font-weight="600">75.9k</text>
+      <text x="250" y="209">6.1k</text><text x="360" y="209">11.8k</text><text x="470" y="209">17.3k</text><text x="548" y="209" font-weight="600">35.2k</text>
+      <text x="250" y="249">10.7k</text><text x="360" y="249">12.0k</text><text x="470" y="249">18.2k</text><text x="548" y="249" font-weight="600">40.9k</text>
+      <text x="250" y="289" font-weight="700">48.2k</text><text x="360" y="289" font-weight="700">67.1k</text><text x="470" y="289" font-weight="700">92.1k</text><text x="548" y="289" font-weight="700">207.4k</text></g>
+    </svg></div>
+  </div>
 
-        <!-- Main Content Area -->
-        <main id="main-content">
-            <div id="content-area">
-                <!-- Content is rendered here by JavaScript -->
-            </div>
-            
-            <!-- Footer -->
-            <footer style="clear: both; text-align: center; margin-top: 40px; border-top: 1px solid #e2e8f0; padding-top: 10px; font-size: small; color: #718096;">
-                <p>&copy; 2024. Fundamentals of Rocket Science. Published as a Technical Monograph.</p>
-            </footer>
-        </main>
+  <div class="info">
+    <p class="label">Purpose</p>
+    <h2>All the tools you need for<br>serious spreadsheet work</h2>
+    <div class="copy">
+      <p>Excel costs too much, and lighter tools don’t feel familiar enough to stay in flow. That’s why I built Spreadsheet Pro.</p>
+      <p>The goal was a full-featured spreadsheet app that is completely free and open source. It’s built around the way you actually work with data: formulas, charts, and pivot tables, with the controls you need to get every number right.</p>
+      <p>Because it’s open source, you can download the project and add, remove, or change any feature to fit your needs.</p>
     </div>
 
-    <script>
-        // --- Single-File Navigation Logic (Simulating multiple pages) ---
-        let currentPage = 'home';
-        const contentArea = document.getElementById('content-area');
-        
-        // --- Content Templates (Simulating separate HTML files) ---
-        const contentTemplates = {
-            'home': `
-                <div id="abstract-cover-container" style="margin-bottom: 20px; overflow: hidden;">
-                    <div style="float: left; width: 30%; margin-right: 2%;">
-                        <img src="jet.png" onerror="this.onerror=null; this.src='https://placehold.co/300x450/2b6cb0/ffffff?text=Rocket+Science';" alt="Book Cover: Fundamentals of Rocket Science" class="cover-image">
-                        <h3 class="chapter-title-main" style="margin-top: 15px; font-weight: bold;">Fundamentals of Rocket Science</h3>
-                        <p style="font-style: italic; margin-bottom: 15px;">Propulsion, Dynamics, and Orbital Mechanics for Launch Vehicles</p>
-                        <p><strong>Author:</strong> Medhat ullah (Mock)</p>
-                        <p><strong>Series:</strong> Aerospace Engineering Textbooks</p>
-                        <p><strong>ISBN:</strong> 978-1-555-43210-9</p>
-                    </div>
-                    
-                    <div style="float: left; width: 68%;">
-                        <h2 class="chapter-title-main">Monograph Abstract</h2>
-                        <p style="margin-bottom: 20px; line-height: 1.5;">
-                            This foundational monograph provides a rigorous treatment of the core principles governing rocket propulsion and space flight. We move systematically from the fundamental conservation laws that yield the **Tsiolkovsky Rocket Equation** to the complex dynamics of **multi-stage vehicle performance** and **interplanetary trajectory design**. Key areas of focus include high-performance LPRE cycles, the mechanics of impulse ($\Delta v$) budgeting, and the application of classical orbital theory.                         </p>
+    <ul class="features">
+      <li><svg class="i"><use href="#grid"/></svg>Cells &amp; Ranges</li>
+      <li><svg class="i"><use href="#fx"/></svg>Formulas &amp; Functions</li>
+      <li><svg class="i"><use href="#chart"/></svg>Charts</li>
+      <li><svg class="i"><use href="#pivot"/></svg>Pivot Tables</li>
+      <li><svg class="i"><use href="#cond"/></svg>Conditional Formatting</li>
+      <li><svg class="i"><use href="#valid"/></svg>Data Validation</li>
+      <li><svg class="i"><use href="#filter"/></svg>Filter &amp; Sort</li>
+      <li><svg class="i"><use href="#freeze"/></svg>Freeze Panes</li>
+      <li><svg class="i"><use href="#fill"/></svg>Autofill</li>
+      <li><svg class="i"><use href="#find"/></svg>Find &amp; Replace</li>
+      <li><svg class="i"><use href="#import"/></svg>Import &amp; Export (XLSX, CSV)</li>
+      <li><svg class="i"><use href="#name"/></svg>Named Ranges</li>
+      <li><svg class="i"><use href="#note"/></svg>Comments</li>
+      <li><svg class="i"><use href="#sheets"/></svg>Multiple Sheets</li>
+      <li><svg class="i"><use href="#keys"/></svg>Keyboard Shortcuts</li>
+    </ul>
+  </div>
+</section>
 
-                        <h3 style="font-weight: bold; margin-top: 25px;">The Foundational Law: The Rocket Equation</h3>
-                        <p style="line-height: 1.5;">
-                            All rocket motion is fundamentally governed by the relationship between the change in velocity ($\Delta v$), the effective exhaust velocity ($v_e$), and the mass ratio ($m_0 / m_f$):
-                            <div style="border: 1px solid #2b6cb0; padding: 15px; margin: 15px 0; background-color: #ebf8ff; border-radius: 4px; text-align: center;">
-                                <p style="font-weight: bold; margin-bottom: 10px;">Tsiolkovsky Rocket Equation</p>
-                                $$ \Delta v = v_e \ln\left(\frac{m_0}{m_f}\right) $$
-                            </div>
-                            Where $m_0$ is the initial mass and $m_f$ is the final mass.
-                        </p>
-                    </div>
-                </div>
-            `,
-            'chapter-1': `
-                <h2 class="chapter-title-main">Chapter 1: The Tsiolkovsky Rocket Equation ($\Delta v$)</h2>
-                <p>
-                    The Tsiolkovsky equation, derived from the conservation of momentum in a variable-mass system, is the most crucial concept in rocket science. This chapter details its derivation and its critical dependence on the **Specific Impulse ($I_{sp}$)**, which is the key measure of propellant efficiency.
-                </p>
-                <h3 style="font-weight: bold;">1.2. The Specific Impulse ($I_{sp}$)</h3>
-                <p>
-                    Specific Impulse is mathematically related to the effective exhaust velocity $v_e$ by the acceleration due to standard gravity $g_0$ ($9.80665 \, \text{m/s}^2$):
-                </p>
-                <div style="border: 1px dashed #2b6cb0; padding: 10px; margin: 15px 0; background-color: #f7fafc; border-radius: 4px;">
-                    <p style="font-weight: bold;">Equation 1.1: Specific Impulse Definition</p>
-                    <p style="text-align: center; font-size: 1.2em; margin: 15px 0;">
-                        $$I_{sp} = \frac{v_e}{g_0}$$
-                    </p>
-                    <p style="font-size: small;">A higher $I_{sp}$ indicates more thrust generated per unit of propellant mass flow rate, resulting in a more efficient engine.</p>
-                </div>
-            `,
-            'chapter-2': `
-                <h2 class="chapter-title-main">Chapter 2: Atmospheric Flight and Aerodynamics</h2>
-                <p>
-                    While rockets spend most of their lives in vacuum, the initial ascent through the atmosphere is the most demanding phase, dominated by **aerodynamic drag** ($D$) and **gravity losses** ($g_{loss}$). This chapter covers thrust-to-weight ratio and the phenomenon of Max-Q.
-                </p>
-                <h3 style="font-weight: bold;">2.1. Aerodynamic Drag (D)</h3>
-                <p>
-                    The drag force acting against the vehicle is calculated by the following equation, where $\rho$ is air density, $v$ is velocity, $C_D$ is the drag coefficient, and $A$ is the reference area:
-                </p>
-                <div style="text-align: center; margin: 15px 0; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
-                    $$ D = \frac{1}{2} \rho v^2 C_D A $$
-                </div>
-                <p>
-                    The point of maximum dynamic pressure, or Max-Q, is the critical design point where the combined structural and thermal loads on the launch vehicle are highest.
-                </p>
-            `,
-            'chapter-3': `
-                <h2 class="chapter-title-main">Chapter 3: Liquid Propellant Rocket Engines (LPRE)</h2>
-                <p>
-                    LPREs are the workhorses of spaceflight, offering high thrust and the ability to throttle and restart. We analyze the three main cycles: **Gas Generator**, **Staged Combustion**, and **Expander Cycle**.
-                </p>
-                <h3 style="font-weight: bold;">3.1. General Thrust Equation (F)</h3>
-                <p>
-                    The net thrust $F$ produced by a rocket engine is the sum of the momentum thrust and the pressure thrust:
-                </p>
-                <div style="text-align: center; margin: 15px 0; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
-                    $$ F = \dot{m} v_e + (p_e - p_0) A_e $$
-                </div>
-                <p>
-                    Where $\dot{m}$ is the mass flow rate, $v_e$ is the exhaust velocity, $p_e$ is the exit pressure, $p_0$ is the ambient pressure, and $A_e$ is the nozzle exit area. Maximum efficiency occurs when $p_e = p_0$ (perfectly expanded).                 </p>
-            `,
-            'chapter-4': `
-                <h2 class="chapter-title-main">Chapter 4: Solid Rocket Boosters (SRBs)</h2>
-                <p>
-                    SRBs provide immense thrust for the initial phase of launch and are characterized by their simplicity and high thrust-to-weight ratio. The thrust profile is determined by the **propellant grain geometry** which dictates the surface area exposed to combustion.
-                </p>
-            `,
-            'chapter-5': `
-                <h2 class="chapter-title-main">Chapter 5: Advanced Electric Propulsion</h2>
-                <p>
-                    Electric propulsion systems (Hall-effect thrusters, Ion drives) offer extremely high Specific Impulse ($I_{sp} \sim 3000-5000 \, \text{s}$) but very low thrust, making them ideal for deep space maneuvers and satellite station-keeping, but not for launch.
-                </p>
-            `,
-            'chapter-6': `
-                <h2 class="chapter-title-main">Chapter 6: Keplerian Orbits and Conic Sections</h2>
-                <p>
-                    Once the rocket leaves the dense atmosphere, its motion is governed by the two-body problem. Orbits are conic sections (circle, ellipse, parabola, hyperbola), defined by their **semi-major axis ($a$)** and **eccentricity ($\epsilon$)**.
-                </p>
-                <h3 style="font-weight: bold;">6.1. The Vis-viva Equation</h3>
-                <p>
-                    The velocity $v$ of an orbiting body at any distance $r$ from the central body is determined by the Vis-viva equation:
-                </p>
-                <div style="text-align: center; margin: 15px 0; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
-                    $$ v^2 = \mu \left( \frac{2}{r} - \frac{1}{a} \right) $$
-                </div>
-                <p>
-                    Where $\mu = G M$ is the standard gravitational parameter of the central body. This equation highlights the fundamental relationship between potential and kinetic energy in orbit.
-                </p>
-            `,
-            'chapter-7': `
-                <h2 class="chapter-title-main">Chapter 7: Hohmann Transfers and Rendezvous</h2>
-                <p>
-                    The **Hohmann transfer** is the most fuel-efficient maneuver to move between two co-planar circular orbits. It involves two impulsive burns ($\Delta v_1$ and $\Delta v_2$) at the periapsis and apoapsis of the transfer ellipse.
-                </p>
-            `,
-            'chapter-8': `
-                <h2 class="chapter-title-main">Chapter 8: Structural Loads and Material Science</h2>
-                <p>
-                    Launch vehicle structures must withstand extreme loads: thrust, internal pressure (tanks), aerodynamic pressure, and lateral loads (wind shear). This chapter examines the trade-off between **mass fraction** and **structural integrity**.
-                </p>
-            `,
-            'chapter-9': `
-                <h2 class="chapter-title-main">Chapter 9: Guidance, Navigation, and Control (GNC)</h2>
-                <p>
-                    The GNC system is the "brains" of the rocket, responsible for determining the vehicle's position (Navigation), calculating the required thrust vectors (Guidance), and executing those vectors using actuators (Control). Key components include Inertial Measurement Units (IMUs).
-                </p>
-            `,
-            'chapter-10': `
-                <h2 class="chapter-title-main">Chapter 10: Trajectory Optimization and Staging</h2>
-                <p>
-                    **Optimal Staging** is crucial for maximizing payload. By jettisoning dead mass (spent engines and tanks), the mass ratio $\frac{m_0}{m_f}$ of the subsequent stage is dramatically improved. Optimization often relies on computational techniques to minimize gravity and drag losses.
-                </p>
-                <h3 style="font-weight: bold;">10.1. Sample GNC Loop Code</h3>
-                <p>
-                    A simplified control loop snippet (pseudo-code) illustrating how a guidance system might calculate thrust vectoring:
-                </p>
-                <pre><code>
-// C++ Pseudo-Code: Simplified Pitch Control
-function calculate_thrust_vector(current_pitch, target_pitch, Kp) {
-    // Kp is the proportional gain constant (PID controller P-term)
-    
-    // Calculate the error
-    let pitch_error = target_pitch - current_pitch;
-    
-    // Calculate the required gimbal angle
-    let gimbal_angle = Kp * pitch_error;
-    
-    // Clamp the angle to physical limits
-    gimbal_angle = clamp(gimbal_angle, -MAX_GIMBAL_ANGLE, MAX_GIMBAL_ANGLE);
-    
-    return gimbal_angle; // This angle is sent to the engine actuators
+<footer class="footer">
+  <div class="footer-brand">
+    <div class="logo"><svg class="i"><use href="#grid"/></svg></div>
+    <span>Spreadsheet Pro</span>
+  </div>
+  <div class="buttons">
+    <a class="btn btn-download" href="#"><svg class="i"><use href="#dl"/></svg>Download</a>
+    <a class="btn btn-github" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#gh"/></svg>View on GitHub</a>
+  </div>
+</footer>
+
+<p class="legal">Excel and Microsoft are trademarks of Microsoft Corporation. Spreadsheet Pro is not affiliated with or endorsed by Microsoft.</p>
+
+<script>
+(function(){
+var root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),b=document.getElementById('theme');
+function set(t){root.dataset.theme=t;b.setAttribute('aria-pressed',t==='dark')}
+set(mq.matches?'dark':'light');
+b.addEventListener('click',function(){set(root.dataset.theme==='dark'?'light':'dark')});
+
+var NS='http://www.w3.org/2000/svg',D=[['Rent',1200,'#1d6f42'],['Food',430,'#4ea97a'],['Travel',260,'#f2a33a'],['Tools',95,'#6aa3d9'],['Savings',500,'#8e6bbf']],
+T=D.reduce(function(s,d){return s+d[1]},0),sl=[],lg=[],pin=-1,a0=-Math.PI/2,R=105,
+pl=document.getElementById('pl'),pv=document.getElementById('pv'),G=document.getElementById('slices'),L=document.getElementById('legend');
+function el(n,at,p){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e}
+function fmt(n){return '$'+n.toLocaleString('en-US')}
+function on(i){
+  sl.forEach(function(s,j){var a=j===i;s.style.transform=a?'translate('+s._m[0]+'px,'+s._m[1]+'px)':'none';s.style.opacity=(i<0||a)?1:.4;lg[j].setAttribute('font-weight',a?700:400)});
+  pl.textContent=i<0?'Total':D[i][0];pv.textContent=fmt(i<0?T:D[i][1]);
 }
-                </code></pre>
-            `,
-            'bibliography': `
-                <h2 class="chapter-title-main">Bibliography / Cited Standards</h2>
-                <p>
-                    A selection of foundational aerospace engineering references and standards.
-                </p>
-                <ul style="list-style-type: disc; margin-left: 20px;">
-                    <li>Sutton, G. P., & Biblarz, O. (2017). <span style="font-style: italic;">Rocket Propulsion Elements</span> (9th ed.). Wiley.</li>
-                    <li>Vallado, D. A. (2013). <span style="font-style: italic;">Fundamentals of Astrodynamics and Applications</span> (4th ed.). Microcosm Press.</li>
-                    <li>Bate, R. R., Mueller, D. D., & White, J. E. (1971). <span style="font-style: italic;">Fundamentals of Astrodynamics</span>. Dover Publications.</li>
-                    <li>NASA-STD-5001. (2009). Structural Design and Test Factors of Safety for Spaceflight Hardware.</li>
-                </ul>
-            `,
-            'assets': `
-                <h2 class="chapter-title-main">Source Code & Assets</h2>
-                <p>
-                    This is a comprehensive overview of the theoretical concepts. For practical application, you can access the associated computational assets.
-                </p>
-                <div style="margin: 15px 0;">
-                    <a href="javascript:void(0)" onclick="alert('PDF Download not supported in this environment. Imagine downloading a 500-page aerospace engineering textbook!')" style="font-weight: bold; padding: 8px 15px; border: 2px solid #2b6cb0; background-color: #2b6cb0; color: white; display: inline-block; border-radius: 6px; text-decoration: none; transition: opacity 0.2s;">
-                        Download Full Monograph (PDF)
-                    </a>
-                    <p style="margin-top: 10px; font-size: small; color: #718096;">
-                        Supplemental materials (MATLAB/Python simulation code, propellant tables) are referenced in the text.
-                    </p>
-                </div>
-            `
-        };
-
-        // --- Core Navigation and Rendering Functions ---
-
-        function loadPage(pageName) {
-            currentPage = pageName;
-            renderContent();
-            updateActiveLink(pageName);
-            // Scroll to top of content area on navigation
-            window.scrollTo(0, 0); 
-        }
-
-        function renderContent() {
-            const template = contentTemplates[currentPage] || '<h1>Content Not Found</h1>';
-            contentArea.innerHTML = template;
-            // Re-render MathJax content after injecting new HTML
-            if (typeof MathJax !== 'undefined') {
-                MathJax.typesetPromise([contentArea]).catch((err) => console.error("MathJax error:", err));
-            }
-        }
-
-        function updateActiveLink(pageName) {
-            document.querySelectorAll('#toc-nav .nav-link').forEach(link => {
-                link.classList.remove('active');
-            });
-            const activeLink = document.querySelector(`[onclick="loadPage('${pageName}')"]`);
-            if (activeLink) {
-                activeLink.classList.add('active');
-            }
-        }
-
-        // Initialize on load
-        window.onload = function() {
-            // Load the initial 'home' page content
-            renderContent();
-            updateActiveLink(currentPage);
-        };
-    </script>
+D.forEach(function(d,i){
+  var a1=a0+d[1]/T*2*Math.PI,m=(a0+a1)/2,x1=Math.cos(a0)*R,y1=Math.sin(a0)*R,x2=Math.cos(a1)*R,y2=Math.sin(a1)*R;
+  var s=el('path',{d:'M0 0L'+x1+' '+y1+'A'+R+' '+R+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+x2+' '+y2+'Z',fill:d[2],stroke:'#fff','stroke-width':2,tabindex:0,role:'button','aria-label':d[0]+' '+fmt(d[1])},G);
+  s.style.cssText='cursor:pointer;outline:none;transition:transform .25s ease,opacity .25s ease';
+  s._m=[Math.cos(m)*12,Math.sin(m)*12];
+  var g=el('g',{transform:'translate(370 '+(112+i*30)+')',tabindex:0},L);g.style.cursor='pointer';g.style.outline='none';
+  el('rect',{width:12,height:12,rx:3,fill:d[2]},g);
+  var t=el('text',{x:22,y:11,'font-size':13,fill:'#333'},g);t.textContent=d[0];
+  var v=el('text',{x:190,y:11,'font-size':13,fill:'#777','text-anchor':'end'},g);v.textContent=Math.round(d[1]/T*100)+'%';
+  sl.push(s);lg.push(t);
+  [s,g].forEach(function(n){
+    n.addEventListener('mouseenter',function(){on(i)});n.addEventListener('focus',function(){on(i)});
+    n.addEventListener('mouseleave',function(){on(pin)});n.addEventListener('blur',function(){on(pin)});
+    n.addEventListener('click',function(){pin=pin===i?-1:i;on(pin)});
+    n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pin=pin===i?-1:i;on(pin)}});
+  });
+  a0=a1;
+});
+})();
+</script>
+<script>
+document.querySelectorAll('.btn-download').forEach(function(b){
+  var v=['42','7,300','=SUM','3.14','$980','12%','256','0.5','1,024','99','=A1','18k','64','5.2','$4.2k','=AVG'],w=document.createElement('span');
+  w.className='nums';w.setAttribute('aria-hidden','true');
+  v.forEach(function(t,i){var s=document.createElement('i');s.textContent=t;
+    s.style.left=(4+(i%8)*12+Math.random()*4)+'%';s.style.top=(10+Math.floor(i/8)*42+Math.random()*14)+'%';
+    s.style.fontSize=(10+Math.random()*6)+'px';s.style.animationDelay=(Math.random()*.7)+'s';w.appendChild(s)});
+  b.insertBefore(w,b.firstChild);
+});
+</script>
+<script>
+(function(){
+// headline: words slide up one by one
+var h1=document.querySelector('.hero h1'),k=0;
+[].slice.call(h1.childNodes).forEach(function(n){
+  if(n.nodeType!==3)return;
+  var f=document.createDocumentFragment(),ws=n.textContent.split(/\s+/).filter(Boolean);
+  ws.forEach(function(w,i){var o=document.createElement('span'),s=document.createElement('span');o.className='w';s.textContent=w;s.style.animationDelay=(.15+k++*.13)+'s';o.appendChild(s);f.appendChild(o);if(i<ws.length-1)f.appendChild(document.createTextNode(' '))});
+  n.replaceWith(f);
+});
+// floating numbers behind the hero
+var st=document.querySelector('.strip'),fv=['42','=SUM','7,300','$980','12%','3.14','=A1','18k','256','0.5','=AVG','99','1,024','$4.2k'];
+fv.forEach(function(t,i){var f=document.createElement('span');f.className='fl';f.textContent=t;f.style.left=(3+i*7+Math.random()*3)+'%';f.style.top=(30+Math.random()*60)+'%';f.style.fontSize=(12+Math.random()*10)+'px';f.style.setProperty('--d',(9+Math.random()*8)+'s');f.style.setProperty('--dl',(-Math.random()*12)+'s');st.appendChild(f)});
+// reveal on scroll
+var io=new IntersectionObserver(function(es){es.filter(function(e){return e.isIntersecting}).forEach(function(e,i){var n=e.target;n.style.setProperty('--rd',(i*.09)+'s');n.classList.add('in');io.unobserve(n);setTimeout(function(){n.style.setProperty('--rd','0s')},2200)})},{threshold:.15});
+['.slot','.info .label','.info h2','.copy p','.features li','.footer-brand','.footer .buttons','.legal'].forEach(function(q){document.querySelectorAll(q).forEach(function(n){n.classList.add('rv');io.observe(n)})});
+// scroll progress bar
+var pg=document.createElement('div');pg.className='prog';document.body.appendChild(pg);
+function sp(){var m=document.documentElement.scrollHeight-innerHeight;pg.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')'}
+addEventListener('scroll',sp,{passive:true});sp();
+// custom cursor: dot + trailing ring + gradient click ripple
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  var dot=document.createElement('div'),ring=document.createElement('div'),mx=-100,my=-100,rx=-100,ry=-100,shown=false;
+  dot.className='cur-dot';ring.className='cur-ring';document.body.appendChild(ring);document.body.appendChild(dot);
+  document.documentElement.classList.add('cc');
+  addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;
+    if(!shown){shown=true;rx=mx;ry=my;dot.style.opacity=1;ring.style.opacity=1}
+    dot.style.transform='translate('+mx+'px,'+my+'px)';
+    ring.classList.toggle('hov',!!(e.target.closest&&e.target.closest('a,button,[role=button],[tabindex="0"],.features li,input,select,label,td')))});
+  (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop)})();
+  addEventListener('mousedown',function(e){ring.classList.add('dn');var r=document.createElement('span');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);r.addEventListener('animationend',function(){r.remove()})});
+  addEventListener('mouseup',function(){ring.classList.remove('dn')});
+  document.addEventListener('mouseleave',function(){dot.style.opacity=0;ring.style.opacity=0;shown=false});
+}
+})();
+</script>
+<script>
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))},
+demo=$('.demo'),g=$('#grid'),add=function(a,b){return a+b},
+M=['Jan','Feb','Mar','Apr','May','Jun'],D0=[[4200,5100,4800,6200,7400,8300],[2800,3100,3500,3900,4400,4700]],
+S=D0[0].slice(),C=D0[1].slice(),ST={type:'column',theme:'#16a34a',grid:1,legend:1,smooth:1,r:12,yr:2026,asc:0},
+PV=[['Electronics',79240],['Books',69120],['Clothing',54860],['Others',42780]],TY=['column','bar','line','pie','area','scatter'];
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function mixw(h,t){var n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(function(v){return Math.round(v+(255-v)*t)});return'rgb('+c+')'}
+function tw(el,v){if(!el)return;var f=el._v||0,t0=performance.now(),k=el._k=(el._k||0)+1;el._v=v;(function st(t){if(el._k!==k)return;var p=Math.min(1,Math.max(0,(t-t0)/450)),e=1-Math.pow(1-p,3);el.textContent=fmt(f+(v-f)*e);if(p<1)requestAnimationFrame(st)})(t0)}
+function buildGrid(){var h='<tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><th>1</th><td><b>Month</b></td><td><b>Sales</b></td><td><b>Costs</b></td></tr>';
+ M.forEach(function(m,i){h+='<tr><th>'+(i+2)+'</th><td>'+m+'</td><td contenteditable="true" inputmode="numeric" data-s="0" data-i="'+i+'">'+fmt(S[i])+'</td><td contenteditable="true" inputmode="numeric" data-s="1" data-i="'+i+'">'+fmt(C[i])+'</td></tr>'});
+ g.innerHTML=h+'<tr class="tot"><th>8</th><td>Total</td><td id="t0"></td><td id="t1"></td></tr>'}
+function lab(v){return(v/1000).toFixed(v>=10000?0:1)+'k'}
+function render(an){
+ var n=6,x0=46,x1=384,y0=14,y1=186,W=x1-x0,H=y1-y0,T=ST.theme,cs=[T,mixw(T,.55)],mx=Math.max.apply(null,S.concat(C))*1.1||1,bw=W/n,bh=H/n,o='',pt=ST.type,rx=ST.r/3,PC=[T,'#2f80ed','#f59e0b','#ec4899','#8b5cf6','#14b8a6'];
+ var X=function(i){return x0+(i+.5)*bw},Y=function(v){return y1-v/mx*H},tip=function(i,s,v){return M[i]+' · '+(s?'Costs':'Sales')+' '+fmt(v)};
+ if(pt!=='pie'){
+  for(var q=0;q<=4;q++){
+   if(pt==='bar'){var gx=x0+q*W/4;if(ST.grid)o+='<path class="gl" d="M'+gx+' '+y0+'V'+y1+'"/>';o+='<text class="tx" x="'+gx+'" y="'+(y1+14)+'" text-anchor="middle">'+lab(mx*q/4)+'</text>'}
+   else{var gy=y1-q*H/4;if(ST.grid)o+='<path class="gl" d="M'+x0+' '+gy+'H'+x1+'"/>';o+='<text class="tx" x="'+(x0-6)+'" y="'+(gy+3)+'" text-anchor="end">'+lab(mx*q/4)+'</text>'}}
+  M.forEach(function(m,i){o+=pt==='bar'?'<text class="tx" x="'+(x0-6)+'" y="'+(y0+(i+.5)*bh+3)+'" text-anchor="end">'+m+'</text>':'<text class="tx" x="'+X(i)+'" y="'+(y1+14)+'" text-anchor="middle">'+m+'</text>'});
+  [S,C].forEach(function(d,s){var c=cs[s];
+   if(pt==='column'){var w=Math.min(bw*.3,26),r=Math.min(rx,w/2);d.forEach(function(v,i){var h=v/mx*H;o+='<rect class="b" data-t="'+tip(i,s,v)+'" x="'+(X(i)+(s?1:-w-1))+'" y="'+(y1-h)+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'})}
+   else if(pt==='bar'){var t=Math.min(bh*.3,18),r2=Math.min(rx,t/2);d.forEach(function(v,i){o+='<rect class="bx" data-t="'+tip(i,s,v)+'" x="'+x0+'" y="'+(y0+(i+.5)*bh+(s?1:-t-1))+'" width="'+(v/mx*W)+'" height="'+t+'" rx="'+r2+'" fill="'+c+'"/>'})}
+   else{var p=d.map(function(v,i){return[X(i),Y(v)]});
+    if(pt!=='scatter'){var L='M'+p[0][0]+' '+p[0][1];for(var i=1;i<n;i++){var a=p[i-1],b=p[i],m=(a[0]+b[0])/2;L+=ST.smooth?'C'+m+' '+a[1]+' '+m+' '+b[1]+' '+b[0]+' '+b[1]:'L'+b[0]+' '+b[1]}
+     if(pt==='area')o+='<path class="ar" d="'+L+'L'+p[n-1][0]+' '+y1+'L'+p[0][0]+' '+y1+'Z" fill="'+c+'" opacity=".18"/>';
+     o+='<path class="ln" pathLength="1" d="'+L+'" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round"/>'}
+    p.forEach(function(u,i){o+='<circle class="dt" data-t="'+tip(i,s,d[i])+'" cx="'+u[0]+'" cy="'+u[1]+'" r="'+(pt==='scatter'?5.5:3.8)+'" fill="'+(pt==='scatter'?c:'#fff')+'" stroke="'+c+'" stroke-width="2"/>'})}
+  })}
+ else{var tot=S.reduce(add,0)||1,cx=215,cy=100,R=86,a0=-Math.PI/2;
+  S.forEach(function(v,i){var a1=a0+v/tot*2*Math.PI,m=(a0+a1)/2,pc=Math.round(v/tot*100);
+   o+='<path class="pi" data-t="'+M[i]+' '+fmt(v)+' ('+pc+'%)" style="transform-origin:'+cx+'px '+cy+'px;animation-delay:'+i*.06+'s" d="M'+cx+' '+cy+'L'+(cx+R*Math.cos(a0))+' '+(cy+R*Math.sin(a0))+'A'+R+' '+R+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+(cx+R*Math.cos(a1))+' '+(cy+R*Math.sin(a1))+'Z" fill="'+PC[i]+'" stroke="#fff" stroke-width="2"/>';
+   if(pc>7)o+='<text class="pl" x="'+(cx+R*.62*Math.cos(m))+'" y="'+(cy+R*.62*Math.sin(m)+4)+'" text-anchor="middle">'+pc+'%</text>';a0=a1})}
+ var cv=$('#cv');cv.setAttribute('class',an?'an':'');cv.innerHTML=o;
+ var lg=$('#lg');lg.innerHTML=(pt==='pie'?M:['Sales','Costs']).map(function(m,i){return'<span><i style="background:'+(pt==='pie'?PC[i]:cs[i])+'"></i>'+m+'</span>'}).join('');lg.style.display=ST.legend?'':'none';
+ demo.style.setProperty('--r',ST.r)}
+function summary(){var n=S.length,sum=S.reduce(add,0),m=Math.max.apply(null,S)||1;
+ $('#s-avg').textContent=(sum/n).toLocaleString('en-US',{maximumFractionDigits:1});tw($('#s-cnt'),n);tw($('#s-sum'),sum);tw($('#s-max'),Math.max.apply(null,S));tw($('#s-min'),Math.min.apply(null,S));tw($('#t0'),sum);tw($('#t1'),C.reduce(add,0));
+ var p=S.map(function(v,i){return(i*32)+','+(46-v/m*40)}).join(' ');
+ $('#spk').innerHTML='<polygon points="0,50 '+p+' 160,50" fill="#16a34a" opacity=".16"/><polyline points="'+p+'" fill="none" stroke="#16a34a" stroke-width="2" vector-effect="non-scaling-stroke"/>'}
+function update(an){render(an);summary()}
+function pivot(){var m={2024:.84,2025:.92,2026:1}[ST.yr],rs=PV.map(function(r){return[r[0],Math.round(r[1]*m)]}).sort(function(a,b){return ST.asc?a[1]-b[1]:b[1]-a[1]}),tot=rs.reduce(function(a,r){return a+r[1]},0),mx=Math.max.apply(null,rs.map(function(r){return r[1]}));
+ var h='<table class="pv"><tr><th>Category</th><th class="srt">Sum of Sales '+(ST.asc?'▲':'▼')+'</th></tr>'+rs.map(function(r){return'<tr><td>'+r[0]+'</td><td class="n" style="--w:'+Math.round(r[1]/mx*100)+'%">'+fmt(r[1])+'</td></tr>'}).join('')+'<tr class="gt"><td>Grand Total</td><td>'+fmt(tot)+'</td></tr></table>';
+ $('#pvt').innerHTML=h;$('#v-pivot').innerHTML='<h4>PivotTable · Sales by category · '+ST.yr+'</h4>'+h;$$('.gt td:last-child').forEach(function(e){tw(e,tot)})}
+function setType(t){ST.type=t;$$('#ig button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});$('#ty').value=t;render(1)}
+function rnd(){return Math.round((2000+Math.random()*7000)/100)*100}
+demo.addEventListener('click',function(e){var b=e.target.closest('button,.srt');if(!b)return;var d=b.dataset;
+ if(d.t)setType(d.t);
+ else if(d.c){ST.theme=d.c;$$('#th button').forEach(function(x){x.classList.toggle('on',x===b)});render(1)}
+ else if(d.a==='chart')setType(TY[(TY.indexOf(ST.type)+1)%6]);
+ else if(d.a==='sample'){S=S.map(rnd);C=S.map(function(v){return Math.round(v*(.45+Math.random()*.3)/100)*100});buildGrid();update(1);pivot()}
+ else if(d.a==='reset'){S=D0[0].slice();C=D0[1].slice();buildGrid();update(1)}
+ else if(d.v){$$('.v').forEach(function(v){v.classList.toggle('on',v.id===d.v)});$$('.sh button').forEach(function(x){x.classList.toggle('on',x===b)})}
+ else if(b.classList.contains('srt')){ST.asc=!ST.asc;pivot()}
+ else if(b.id==='ap'){b.textContent='Applied ✓';setTimeout(function(){b.textContent='Apply'},1200);render(1)}
+ else if(b.parentNode.classList.contains('tabs')){$$('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)})}});
+$('#ty').addEventListener('change',function(e){setType(e.target.value)});
+$('#oL').addEventListener('change',function(e){ST.legend=e.target.checked?1:0;render(0)});
+$('#oG').addEventListener('change',function(e){ST.grid=e.target.checked?1:0;render(0)});
+$('#oS').addEventListener('change',function(e){ST.smooth=e.target.checked?1:0;render(1)});
+$('#oR').addEventListener('input',function(e){ST.r=+e.target.value;$('#oV').textContent=ST.r;render(0)});
+$('#yr').addEventListener('change',function(e){ST.yr=+e.target.value;pivot()});
+$('#cv').addEventListener('mouseover',function(e){if(e.target.dataset.t)$('#sb').textContent=e.target.dataset.t});
+$('#cv').addEventListener('mouseleave',function(){$('#sb').textContent='Ready'});
+g.addEventListener('focusin',function(e){var t=e.target;if(t.dataset.i===undefined)return;$('#nm').textContent='BC'[+t.dataset.s]+(+t.dataset.i+2);$('#fv').textContent=t.textContent;getSelection().selectAllChildren(t)});
+g.addEventListener('input',function(e){var t=e.target,v=parseFloat(t.textContent.replace(/,/g,''))||0;(t.dataset.s==='0'?S:C)[+t.dataset.i]=Math.max(0,v);$('#fv').textContent=t.textContent;update(0)});
+g.addEventListener('focusout',function(e){var t=e.target;if(t.dataset.i!==undefined)t.textContent=fmt((t.dataset.s==='0'?S:C)[+t.dataset.i])});
+g.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var n=$$('td[contenteditable]',g),k=n.indexOf(e.target)+2;(n[k]||n[k%2]).focus()}});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ demo.addEventListener('pointermove',function(e){var r=demo.getBoundingClientRect();demo.style.setProperty('--mx',((e.clientX-r.left)/r.width*2-1).toFixed(3));demo.style.setProperty('--my',((e.clientY-r.top)/r.height*2-1).toFixed(3))});
+ demo.addEventListener('pointerleave',function(){demo.style.setProperty('--mx',0);demo.style.setProperty('--my',0)})}
+buildGrid();update(1);pivot();$('#fv').textContent=fmt(S[0]);
+})();
+</script>
 </body>
 </html>
