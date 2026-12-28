@@ -1,0 +1,9 @@
+node_modules
+dist
+__pycache__
+.visua
+
+.npmrc
+assets/
+outputs/
+__pycache__/

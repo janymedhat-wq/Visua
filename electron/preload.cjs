@@ -1,0 +1,16 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('visua', {
+  window: (action) => ipcRenderer.send('window', action),
+  detect: () => ipcRenderer.invoke('python:detect'),
+  run: (code) => ipcRenderer.invoke('python:run', code),
+  stop: () => ipcRenderer.send('python:stop'),
+  onEvent: (callback) => {
+    const listener = (_, message) => callback(message);
+    ipcRenderer.on('python:event', listener);
+    return () => ipcRenderer.removeListener('python:event', listener);
+  },
+});
+contextBridge.exposeInMainWorld('visuaSymbols', () => ipcRenderer.invoke('python:symbols'));
+contextBridge.exposeInMainWorld('visuaInput', (text) => ipcRenderer.send('python:input', text));
+contextBridge.exposeInMainWorld('visuaImport', () => ipcRenderer.invoke('image:import'));
+contextBridge.exposeInMainWorld('visuaCompare', () => ipcRenderer.invoke('image:compare'));

@@ -1,0 +1,50 @@
+:root { --bg:#090B0D; --s1:#101316; --s2:#15191D; --line:#252B31; --text:#E8EDF2; --muted:#9AA5B1; --accent:#35D6C0; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 13px/1.5 Inter, "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+button { display: flex; align-items: center; gap: 8px; background: none; border: 0; border-radius: 6px; color: var(--text); font: inherit; padding: 7px 12px; cursor: pointer; }
+button:disabled { color: var(--muted); opacity: .6; cursor: default; }
+button:focus-visible { outline: 2px solid var(--accent); }
+.app { display: grid; grid-template: 52px 1fr / 200px 1fr; height: 100vh; }
+header { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; padding: 0 8px 0 18px; border-bottom: 1px solid var(--line); -webkit-app-region: drag; }
+header button, .search { -webkit-app-region: no-drag; }
+.logo { width: 180px; font-size: 16px; color: var(--accent); }
+nav, .win { display: flex; }
+nav .active { border-bottom: 2px solid var(--accent); border-radius: 0; color: var(--accent); }
+.search { margin-left: auto; display: flex; gap: 8px; align-items: center; width: 260px; padding: 5px 14px; border: 1px solid var(--line); border-radius: 20px; color: var(--muted); }
+aside { border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; }
+aside .active { background: var(--s2); color: var(--accent); }
+.tag { color: var(--muted); padding: 0 12px 10px; }
+main { display: grid; gap: 8px; padding: 8px; min-width: 0; min-height: 0;
+  grid-template: "code preview" minmax(0, 2fr) "code pipe" auto "compare metrics" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.35fr); }
+.panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--s1); border: 1px solid var(--line); border-radius: 8px; }
+h2 { font-size: 13px; font-weight: 600; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+.toolbar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; color: var(--muted); }
+.toolbar button { border: 1px solid var(--line); }
+.toolbar span { margin-left: auto; }
+.editor { flex: 1; min-height: 0; }
+.empty { margin: auto; padding: 14px; color: var(--muted); text-align: center; }
+.stages, .stages span { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.stages { padding: 14px; color: var(--muted); }
+.stages b { padding: 10px 14px; background: var(--s2); border: 1px solid var(--line); border-radius: 8px; font-weight: 500; }
+dl { display: flex; justify-content: space-around; margin: auto 0; }
+dd { font-size: 24px; font-weight: 600; }
+dt { color: var(--muted); }
+.win { margin-left: auto; }
+.console { flex: 1; min-height: 0; overflow: auto; padding: 10px 14px; white-space: pre-wrap; font: 12px/1.5 Consolas, monospace; }
+.console .stderr { color: #E5737B; }
+.console .info { color: var(--muted); }
+.stdin { margin: 6px 10px 10px; padding: 6px 10px; background: var(--s2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: 12px Consolas, monospace; }
+.stdin:focus { outline: 2px solid var(--accent); }
+.preview-bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; }
+.preview-bar button { border: 1px solid var(--line); }
+.preview-bar button[aria-pressed="true"]:enabled { color: var(--accent); border-color: var(--accent); }
+.preview-bar code { margin-left: auto; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.preview-error { padding: 0 12px; color: #E5737B; }
+.canvas { flex: 1; min-height: 0; overflow: auto; }
+.canvas img { display: block; }
+.canvas img.fit { width: 100%; height: 100%; object-fit: contain; }
+main { grid-template-rows: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1fr); }
+.compare { position: relative; flex: 1; min-height: 0; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--s1); }
+.compare i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+.compare input { position: absolute; left: 0; bottom: 6px; width: 100%; margin: 0; accent-color: var(--accent); }
