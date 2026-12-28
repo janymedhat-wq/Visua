@@ -24,3 +24,11 @@ contextBridge.exposeInMainWorld('visuaLab', {
   run: (op, value) => ipcRenderer.invoke('lab:run', op, value),
   export: () => ipcRenderer.invoke('lab:export'),
 });
+contextBridge.exposeInMainWorld('visuaTabs', {
+  list: () => ipcRenderer.invoke('tabs:list'),
+  pick: () => ipcRenderer.invoke('tabs:pick'),
+  read: (file) => ipcRenderer.invoke('tabs:read', file),
+  save: (file, name, text) => ipcRenderer.invoke('tabs:save', file, name, text),
+  confirm: (name) => ipcRenderer.invoke('tabs:confirm', name),
+  dirty: (value) => ipcRenderer.send('tabs:dirty', value),
+});

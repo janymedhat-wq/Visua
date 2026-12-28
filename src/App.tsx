@@ -1,5 +1,5 @@
 import Lab from './Lab';
-import FileBar from './FileBar';
+import Tabs from './Tabs';
 import Splitters from './Splitters';
 import Compare from './Compare';
 import Preview from './Preview';
@@ -93,7 +93,7 @@ export default function App() {
       </aside>
       <main style={{ display: view === 0 ? undefined : 'none' }}>
         <section className="panel" style={{ gridArea: 'code' }}>
-          <FileBar editor={ed} />
+          <Tabs editor={ed} />
           <div className="toolbar">
             <button onClick={run} disabled={!env || running}><Play size={13} /> Run</button>
             <button onClick={() => window.visua?.stop()} disabled={!running}><Square size={11} /> Stop</button>
